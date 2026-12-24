@@ -1,0 +1,549 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   REDESIGNED THEME SYSTEM — 5 DISTINCT, LUXURIOUS, EYE-COMFORTABLE THEMES
+   Every theme defines its own surfaces, border geometry, shadow character,
+   typography tone, buttons, tables, modals, and semantic contrast tokens
+   including --gold-ink and --danger-solid for guaranteed readability.
+   ============================================================================ */
+
+/* 1. DEFAULT — الفحمي والزمردي (Charcoal & Calm Emerald + Quiet Antique Gold) */
+:root,
+[data-theme="dark"] {
+  --font-display: "Amiri", "Traditional Arabic", serif;
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+
+  color-scheme: dark;
+
+  --canvas: #111518;
+  --surface: #1a2024;
+  --surface-muted: #22292e;
+  --surface-subtle: #151a1e;
+  --surface-elevated: #242c32;
+  --surface-header: #161c20;
+  --surface-row-hover: rgba(55, 169, 126, 0.06);
+  --surface-deep: #0e221b;
+  --surface-deep-elevated: #143127;
+
+  --border-hairline: #2c353c;
+  --border-strong: #3d4a54;
+
+  --ink: #f1f3f2;
+  --ink-secondary: #cdd5d9;
+  --ink-muted: #93a1a9;
+
+  --brand: #37a97e;
+  --brand-hover: #44bc8e;
+  --brand-soft: rgba(55, 169, 126, 0.14);
+  --brand-border: rgba(55, 169, 126, 0.36);
+  --brand-ink: #081812;
+
+  --gold: #d4af63;
+  --gold-bright: #e5c683;
+  --gold-ink: #ecd296;
+  --gold-soft: rgba(212, 175, 99, 0.13);
+  --gold-border: rgba(212, 175, 99, 0.32);
+
+  --danger: #f29494;
+  --danger-solid: #b83232;
+  --danger-solid-hover: #9f2929;
+  --danger-bg: rgba(214, 72, 72, 0.15);
+  --danger-border: rgba(214, 72, 72, 0.34);
+
+  --warning-ink: #f0c27b;
+  --warning-bg: rgba(217, 155, 56, 0.14);
+  --warning-border: rgba(217, 155, 56, 0.3);
+
+  --ornament-a: rgba(55, 169, 126, 0.07);
+  --ornament-b: rgba(212, 175, 99, 0.05);
+  --ornament-fade-a: rgba(17, 21, 24, 0.94);
+  --ornament-fade-b: rgba(17, 21, 24, 0.988);
+  --hero-grad-a: rgba(26, 32, 36, 0.97);
+  --hero-grad-b: rgba(20, 26, 29, 0.95);
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 12px 28px -20px rgba(0, 0, 0, 0.72);
+  --shadow-card-hover: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 34px -20px rgba(0, 0, 0, 0.8);
+  --shadow-plaque: 0 20px 44px -20px rgba(0, 0, 0, 0.72);
+
+  --eval-excellent: #53ce9f;
+  --eval-excellent-bg: rgba(55, 169, 126, 0.16);
+  --eval-very-good: #72c0e6;
+  --eval-very-good-bg: rgba(65, 152, 196, 0.16);
+  --eval-good: #e5c683;
+  --eval-good-bg: rgba(212, 175, 99, 0.16);
+  --eval-acceptable: #f0ab78;
+  --eval-acceptable-bg: rgba(224, 128, 58, 0.16);
+  --eval-unacceptable: #f29494;
+  --eval-unacceptable-bg: rgba(214, 72, 72, 0.16);
+}
+
+/* 2. LIGHT — العاجي المشرق (Crisp Porcelain & Forest Emerald + Antique Gold) */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas: #f7f8f5;
+  --surface: #ffffff;
+  --surface-muted: #f0f2ec;
+  --surface-subtle: #fafbf8;
+  --surface-elevated: #ffffff;
+  --surface-header: #f2f4ef;
+  --surface-row-hover: rgba(15, 86, 61, 0.04);
+  --surface-deep: #0c3c2a;
+  --surface-deep-elevated: #124e38;
+
+  --border-hairline: #e2e6df;
+  --border-strong: #cdd4c7;
+
+  --ink: #15231e;
+  --ink-secondary: #43544e;
+  --ink-muted: #697872;
+
+  --brand: #0f563d;
+  --brand-hover: #0a3f2c;
+  --brand-soft: #e9f3ef;
+  --brand-border: #bfd8ce;
+  --brand-ink: #ffffff;
+
+  --gold: #b5882a;
+  --gold-bright: #cfa242;
+  --gold-ink: #7d5b14;
+  --gold-soft: #fbf4e2;
+  --gold-border: #e5d19d;
+
+  --danger: #992626;
+  --danger-solid: #9e2626;
+  --danger-solid-hover: #821d1d;
+  --danger-bg: #faecec;
+  --danger-border: #eacaca;
+
+  --warning-ink: #8a5612;
+  --warning-bg: #fdf4e4;
+  --warning-border: #ead2a6;
+
+  --ornament-a: rgba(15, 86, 61, 0.055);
+  --ornament-b: rgba(181, 136, 42, 0.05);
+  --ornament-fade-a: rgba(247, 248, 245, 0.92);
+  --ornament-fade-b: rgba(247, 248, 245, 0.99);
+  --hero-grad-a: rgba(255, 255, 255, 0.97);
+  --hero-grad-b: rgba(244, 247, 242, 0.94);
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+
+  --shadow-card: 0 1px 2px rgba(21, 35, 30, 0.04), 0 10px 26px -18px rgba(21, 35, 30, 0.14);
+  --shadow-card-hover: 0 4px 12px rgba(21, 35, 30, 0.06), 0 18px 34px -20px rgba(15, 86, 61, 0.22);
+  --shadow-plaque: 0 18px 42px -18px rgba(12, 60, 42, 0.35);
+
+  --eval-excellent: #0e593e;
+  --eval-excellent-bg: #e7f4ee;
+  --eval-very-good: #185778;
+  --eval-very-good-bg: #e8f3f8;
+  --eval-good: #7c5f14;
+  --eval-good-bg: #faf2dd;
+  --eval-acceptable: #9a4718;
+  --eval-acceptable-bg: #fcefe6;
+  --eval-unacceptable: #992626;
+  --eval-unacceptable-bg: #faecec;
+}
+
+/* 3. EMERALD — الروضة الزمردية (Deep Botanical Emerald & Warm Brass) */
+[data-theme="emerald"] {
+  color-scheme: dark;
+
+  --canvas: #0c1916;
+  --surface: #132622;
+  --surface-muted: #19312b;
+  --surface-subtle: #10201c;
+  --surface-elevated: #1d3932;
+  --surface-header: #0f1f1b;
+  --surface-row-hover: rgba(66, 182, 139, 0.07);
+  --surface-deep: #071411;
+  --surface-deep-elevated: #0e241f;
+
+  --border-hairline: #244038;
+  --border-strong: #33574d;
+
+  --ink: #edf5f1;
+  --ink-secondary: #c2dad0;
+  --ink-muted: #84a79a;
+
+  --brand: #42b68b;
+  --brand-hover: #53c69b;
+  --brand-soft: rgba(66, 182, 139, 0.16);
+  --brand-border: rgba(66, 182, 139, 0.38);
+  --brand-ink: #071a13;
+
+  --gold: #d9b566;
+  --gold-bright: #ebcc85;
+  --gold-ink: #f1d99d;
+  --gold-soft: rgba(217, 181, 102, 0.14);
+  --gold-border: rgba(217, 181, 102, 0.34);
+
+  --danger: #f39a9a;
+  --danger-solid: #b83232;
+  --danger-solid-hover: #9d2828;
+  --danger-bg: rgba(214, 72, 72, 0.16);
+  --danger-border: rgba(214, 72, 72, 0.34);
+
+  --warning-ink: #f2c882;
+  --warning-bg: rgba(217, 155, 56, 0.15);
+  --warning-border: rgba(217, 155, 56, 0.32);
+
+  --ornament-a: rgba(66, 182, 139, 0.1);
+  --ornament-b: rgba(217, 181, 102, 0.06);
+  --ornament-fade-a: rgba(12, 25, 22, 0.92);
+  --ornament-fade-b: rgba(12, 25, 22, 0.985);
+  --hero-grad-a: rgba(19, 38, 34, 0.96);
+  --hero-grad-b: rgba(13, 27, 24, 0.95);
+
+  --radius-card: 18px;
+  --radius-control: 12px;
+
+  --shadow-card: 0 1px 0 rgba(217, 181, 102, 0.04) inset, 0 12px 30px -20px rgba(0, 0, 0, 0.7);
+  --shadow-card-hover: 0 1px 0 rgba(66, 182, 139, 0.08) inset, 0 20px 38px -20px rgba(0, 0, 0, 0.78);
+  --shadow-plaque: 0 20px 44px -20px rgba(0, 0, 0, 0.7);
+
+  --eval-excellent: #61d5aa;
+  --eval-excellent-bg: rgba(66, 182, 139, 0.17);
+  --eval-very-good: #7ec8e8;
+  --eval-very-good-bg: rgba(65, 165, 210, 0.17);
+  --eval-good: #ebcc85;
+  --eval-good-bg: rgba(217, 181, 102, 0.17);
+  --eval-acceptable: #f0b181;
+  --eval-acceptable-bg: rgba(224, 128, 58, 0.17);
+  --eval-unacceptable: #f39a9a;
+  --eval-unacceptable-bg: rgba(214, 72, 72, 0.17);
+}
+
+/* 4. ELEGANT — الرملي الدافئ (Warm Linen Editorial + Walnut Bronze + Quiet Sage) */
+[data-theme="elegant"] {
+  color-scheme: light;
+
+  --canvas: #f4efe6;
+  --surface: #fffcf7;
+  --surface-muted: #ebe2d3;
+  --surface-subtle: #f8f3ea;
+  --surface-elevated: #ffffff;
+  --surface-header: #efe7d9;
+  --surface-row-hover: rgba(107, 78, 46, 0.045);
+  --surface-deep: #2a2117;
+  --surface-deep-elevated: #3a2e20;
+
+  --border-hairline: #dfd4c1;
+  --border-strong: #c8b89f;
+
+  --ink: #241c13;
+  --ink-secondary: #534536;
+  --ink-muted: #7c6d5c;
+
+  --brand: #6b4e2e;
+  --brand-hover: #533b21;
+  --brand-soft: #f0e7d8;
+  --brand-border: #d5c1a1;
+  --brand-ink: #fffcf7;
+
+  --gold: #a87d2e;
+  --gold-bright: #c59b49;
+  --gold-ink: #725216;
+  --gold-soft: #f6ecd5;
+  --gold-border: #e0c893;
+
+  --danger: #8c2a2a;
+  --danger-solid: #8f2929;
+  --danger-solid-hover: #732020;
+  --danger-bg: #f8ecea;
+  --danger-border: #e4c5c1;
+
+  --warning-ink: #805118;
+  --warning-bg: #f8efe0;
+  --warning-border: #e1ca9d;
+
+  --ornament-a: rgba(107, 78, 46, 0.055);
+  --ornament-b: rgba(168, 125, 46, 0.065);
+  --ornament-fade-a: rgba(244, 239, 230, 0.91);
+  --ornament-fade-b: rgba(244, 239, 230, 0.988);
+  --hero-grad-a: rgba(255, 252, 247, 0.96);
+  --hero-grad-b: rgba(243, 235, 222, 0.93);
+
+  --radius-card: 14px;
+  --radius-control: 10px;
+
+  --shadow-card: 0 1px 2px rgba(36, 28, 19, 0.045), 0 12px 26px -18px rgba(36, 28, 19, 0.16);
+  --shadow-card-hover: 0 4px 12px rgba(36, 28, 19, 0.07), 0 18px 34px -20px rgba(107, 78, 46, 0.24);
+  --shadow-plaque: 0 18px 40px -18px rgba(42, 33, 23, 0.36);
+
+  --eval-excellent: #245c43;
+  --eval-excellent-bg: #e6f0eb;
+  --eval-very-good: #25526c;
+  --eval-very-good-bg: #e8f1f6;
+  --eval-good: #785715;
+  --eval-good-bg: #f6ecd5;
+  --eval-acceptable: #8f471c;
+  --eval-acceptable-bg: #f7eae1;
+  --eval-unacceptable: #8c2a2a;
+  --eval-unacceptable-bg: #f8ecea;
+}
+
+/* 5. MIDNIGHT — السماوي الليلي (Deep Royal Navy + Silver Sapphire + Champagne Gold) */
+[data-theme="midnight"] {
+  color-scheme: dark;
+
+  --canvas: #0e1420;
+  --surface: #151e30;
+  --surface-muted: #1c2840;
+  --surface-subtle: #111828;
+  --surface-elevated: #21304b;
+  --surface-header: #121a2a;
+  --surface-row-hover: rgba(95, 160, 208, 0.07);
+  --surface-deep: #0b1426;
+  --surface-deep-elevated: #14223e;
+
+  --border-hairline: #283652;
+  --border-strong: #3a4d73;
+
+  --ink: #edf2fa;
+  --ink-secondary: #c1cfe5;
+  --ink-muted: #8ea1bf;
+
+  --brand: #5fa0d0;
+  --brand-hover: #73b0dc;
+  --brand-soft: rgba(95, 160, 208, 0.16);
+  --brand-border: rgba(95, 160, 208, 0.36);
+  --brand-ink: #08121e;
+
+  --gold: #d6b468;
+  --gold-bright: #e7c985;
+  --gold-ink: #f1daa0;
+  --gold-soft: rgba(214, 180, 104, 0.14);
+  --gold-border: rgba(214, 180, 104, 0.34);
+
+  --danger: #f29a9a;
+  --danger-solid: #b83232;
+  --danger-solid-hover: #9e2828;
+  --danger-bg: rgba(214, 72, 72, 0.16);
+  --danger-border: rgba(214, 72, 72, 0.34);
+
+  --warning-ink: #f2c882;
+  --warning-bg: rgba(217, 155, 56, 0.15);
+  --warning-border: rgba(217, 155, 56, 0.32);
+
+  --ornament-a: rgba(95, 160, 208, 0.09);
+  --ornament-b: rgba(214, 180, 104, 0.055);
+  --ornament-fade-a: rgba(14, 20, 32, 0.93);
+  --ornament-fade-b: rgba(14, 20, 32, 0.988);
+  --hero-grad-a: rgba(21, 30, 48, 0.96);
+  --hero-grad-b: rgba(16, 23, 37, 0.95);
+
+  --radius-card: 18px;
+  --radius-control: 12px;
+
+  --shadow-card: 0 1px 0 rgba(160, 196, 240, 0.04) inset, 0 12px 32px -20px rgba(0, 0, 0, 0.78);
+  --shadow-card-hover: 0 1px 0 rgba(160, 196, 240, 0.07) inset, 0 20px 40px -20px rgba(0, 0, 0, 0.85);
+  --shadow-plaque: 0 20px 46px -20px rgba(0, 0, 0, 0.75);
+
+  --eval-excellent: #5ed1a4;
+  --eval-excellent-bg: rgba(55, 169, 126, 0.17);
+  --eval-very-good: #7ec5ed;
+  --eval-very-good-bg: rgba(95, 160, 208, 0.19);
+  --eval-good: #e7c985;
+  --eval-good-bg: rgba(214, 180, 104, 0.17);
+  --eval-acceptable: #f0b181;
+  --eval-acceptable-bg: rgba(224, 128, 58, 0.17);
+  --eval-unacceptable: #f29a9a;
+  --eval-unacceptable-bg: rgba(214, 72, 72, 0.17);
+}
+
+html {
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.luxury-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.luxury-card-interactive {
+  background-color: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    background-color 220ms ease;
+}
+
+.luxury-card-interactive:hover {
+  border-color: var(--brand-border);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.theme-table thead tr {
+  background-color: var(--surface-header);
+}
+
+.theme-table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.theme-table tbody tr:hover {
+  background-color: var(--surface-row-hover);
+}
+
+.bg-canvas-ornament {
+  background-image:
+    radial-gradient(ellipse 920px 460px at 86% -120px, var(--ornament-a), transparent 72%),
+    radial-gradient(ellipse 720px 400px at 10% -80px, var(--ornament-b), transparent 68%),
+    linear-gradient(to bottom, var(--ornament-fade-a), var(--ornament-fade-b)),
+    url("/src/assets/images/pattern_mashrabiya_1798016811925.jpg");
+  background-size: auto, auto, auto, 560px auto;
+  background-position: center top;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+
+.bg-hero-ivory {
+  background-image:
+    linear-gradient(135deg, var(--hero-grad-a) 0%, var(--hero-grad-b) 100%),
+    url("/src/assets/images/pattern_mashrabiya_1798016811925.jpg");
+  background-size: cover, 420px auto;
+  background-position: center, center;
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(
+    to left,
+    transparent,
+    var(--gold-border) 22%,
+    var(--gold-bright) 50%,
+    var(--gold-border) 78%,
+    transparent
+  );
+}
+
+/* Consistent focus & form controls across all themes */
+input,
+select,
+textarea {
+  color: var(--ink);
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand-border);
+  outline-offset: 1px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+/* Smooth gentle entrance */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-in {
+  animation: fadeSlideUp 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Better mobile tap feel */
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

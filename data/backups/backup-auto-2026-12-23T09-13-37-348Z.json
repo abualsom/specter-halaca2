@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "exported_at": "2026-12-23T09:13:37.349Z",
+  "settings": [
+    {
+      "key": "site_name",
+      "value": "حلقات النور",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "mosque_name",
+      "value": "جامع النور",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "logo_url",
+      "value": "/src/assets/images/mosque_emblem_1798016809827.jpg",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "welcome_title",
+      "value": "منصة حلقات تحفيظ القرآن الكريم",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "welcome_subtitle",
+      "value": "متابعة يومية هادئة ومنظمة لمسيرة أبنائنا في الحفظ والتسميع والحضور والأخلاق الكريمة.",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "theme",
+      "value": "emerald",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "session_timeout_minutes",
+      "value": "30",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_attendance_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_recitation_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_evaluations_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_points_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_leaderboard_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_badges_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_student_join_date",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "allow_negative_points",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "default_point_presets",
+      "value": "[5,10,15,20,50]",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "max_photo_size_mb",
+      "value": "5",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "auto_backup_enabled",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "is_default_password",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    }
+  ],
+  "circles": [],
+  "students": [],
+  "attendance_records": [],
+  "evaluations": [],
+  "point_transactions": [],
+  "badges": [
+    {
+      "id": "badge-distinguished",
+      "title": "شارة الطالب المتميز",
+      "description": "تُمنح للطالب المتفوق في الأداء العام والسلوك داخل الحلقة.",
+      "icon": "award",
+      "color": "gold",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-diligent-hafiz",
+      "title": "شارة الحافظ المجتهد",
+      "description": "تُمنح لمن أظهر همة عالية في الحفظ الجديد والمراجعة المستمرة.",
+      "icon": "book-open",
+      "color": "emerald",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-discipline",
+      "title": "شارة الانضباط",
+      "description": "تُمنح للطالب الملتزم بآداب الحلقة ومواعيدها والهدوء.",
+      "icon": "shield-check",
+      "color": "teal",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-attendance",
+      "title": "شارة الحضور المثالي",
+      "description": "تُمنح لمن التزم بالحضور دون غياب طوال الفترة المحددة.",
+      "icon": "calendar-check",
+      "color": "emerald",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-star-week",
+      "title": "شارة نجم الأسبوع",
+      "description": "تُمنح عند اختيار الطالب نجماً للأسبوع في حلقته.",
+      "icon": "star",
+      "color": "gold",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-recitation",
+      "title": "شارة التسميع المتقن",
+      "description": "تُمنح لمن أتقن تسميعه وتلاوته بدرجة عالية من الضبط.",
+      "icon": "check-circle",
+      "color": "teal",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    }
+  ],
+  "student_badges": [],
+  "star_of_week": []
+}

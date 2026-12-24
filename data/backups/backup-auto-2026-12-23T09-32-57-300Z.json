@@ -1,0 +1,1715 @@
+{
+  "version": 1,
+  "exported_at": "2026-12-23T09:32:57.300Z",
+  "settings": [
+    {
+      "key": "site_name",
+      "value": "حلقات النور",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "mosque_name",
+      "value": "جامع النور",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "logo_url",
+      "value": "/src/assets/images/mosque_emblem_1798016809827.jpg",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "welcome_title",
+      "value": "منصة حلقات تحفيظ القرآن الكريم",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "welcome_subtitle",
+      "value": "متابعة يومية هادئة ومنظمة لمسيرة أبنائنا في الحفظ والتسميع والحضور والأخلاق الكريمة.",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "theme",
+      "value": "emerald",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "session_timeout_minutes",
+      "value": "30",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_attendance_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_recitation_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_evaluations_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_points_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_leaderboard_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_badges_to_parents",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "show_student_join_date",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "allow_negative_points",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "default_point_presets",
+      "value": "[5,10,15,20,50]",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "max_photo_size_mb",
+      "value": "5",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "auto_backup_enabled",
+      "value": "1",
+      "updated_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "key": "is_default_password",
+      "value": "0",
+      "updated_at": "2026-12-23T09:32:45.629Z"
+    },
+    {
+      "key": "demo_seeded_once",
+      "value": "1",
+      "updated_at": "2026-12-23T09:32:45.694Z"
+    }
+  ],
+  "circles": [
+    {
+      "id": "a72ce5da-1357-4088-8765-394879361d29",
+      "name": "حلقة الفجر المباركة",
+      "description": "حلقة صباحية مركّزة على الحفظ المتقن وتثبيت الأجزاء والمراجعة اليومية بعد صلاة الفجر.",
+      "schedule": "السبت إلى الخميس · بعد صلاة الفجر",
+      "is_archived": 0,
+      "sort_order": 1,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "share_token": "aF-Svv4zfE6jxYjGJX-azg",
+      "share_enabled": 1,
+      "is_demo": 1
+    },
+    {
+      "id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "name": "حلقة العصر للناشئة",
+      "description": "حلقة تربوية هادئة لتأسيس الناشئة على حب القرآن الكريم، وتصحيح التلاوة، وبناء عادة الحفظ اليومي.",
+      "schedule": "الأحد إلى الخميس · بعد صلاة العصر",
+      "is_archived": 0,
+      "sort_order": 2,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "share_token": "EBk5CEjqM_piRztPyk3BfQ",
+      "share_enabled": 1,
+      "is_demo": 1
+    }
+  ],
+  "students": [
+    {
+      "id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "full_name": "عبدالرحمن خالد المنصور",
+      "photo_url": "",
+      "guardian_name": "خالد المنصور",
+      "guardian_phone": "",
+      "join_date": "2026-06-26",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: مواظب على الورد اليومي ومتقن لأحكام التجويد",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    },
+    {
+      "id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "full_name": "يوسف أحمد السليمان",
+      "photo_url": "",
+      "guardian_name": "أحمد السليمان",
+      "guardian_phone": "",
+      "join_date": "2026-07-26",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: تسميع متقن وهدوء مميز أثناء الحلقة",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    },
+    {
+      "id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "full_name": "عمر فهد العتيبي",
+      "photo_url": "",
+      "guardian_name": "فهد العتيبي",
+      "guardian_phone": "",
+      "join_date": "2026-08-25",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: انضباط مستمر وحضور مبكر",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    },
+    {
+      "id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "full_name": "بلال سعيد الغامدي",
+      "photo_url": "",
+      "guardian_name": "سعيد الغامدي",
+      "guardian_phone": "",
+      "join_date": "2026-09-24",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: تحسن واضح في مراجعة سورة البقرة",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    },
+    {
+      "id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "full_name": "زيد محمد القحطاني",
+      "photo_url": "",
+      "guardian_name": "محمد القحطاني",
+      "guardian_phone": "",
+      "join_date": "2026-10-24",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: همة طيبة ويبادر بالمراجعة",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    },
+    {
+      "id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "full_name": "سالم ناصر الدوسري",
+      "photo_url": "",
+      "guardian_name": "ناصر الدوسري",
+      "guardian_phone": "",
+      "join_date": "2026-08-05",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: نموذج مشرف في الأدب والإتقان",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    },
+    {
+      "id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "full_name": "أنس إبراهيم الحربي",
+      "photo_url": "",
+      "guardian_name": "إبراهيم الحربي",
+      "guardian_phone": "",
+      "join_date": "2026-08-30",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: حضور منتظم وتفاعل إيجابي",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    },
+    {
+      "id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "full_name": "معاذ طارق الزهراني",
+      "photo_url": "",
+      "guardian_name": "طارق الزهراني",
+      "guardian_phone": "",
+      "join_date": "2026-09-19",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: مبادرة طيبة في تصحيح التلاوة",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    },
+    {
+      "id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "full_name": "حمزة عبدالله الشهري",
+      "photo_url": "",
+      "guardian_name": "عبدالله الشهري",
+      "guardian_phone": "",
+      "join_date": "2026-10-14",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: تقدم مستمر في جزء عمّ",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    },
+    {
+      "id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "full_name": "تميم ماجد الشمري",
+      "photo_url": "",
+      "guardian_name": "ماجد الشمري",
+      "guardian_phone": "",
+      "join_date": "2026-11-08",
+      "supervisor_notes": "ملاحظة إشرافية تجريبية: يحتاج إلى تثبيت المراجعة اليومية في المنزل",
+      "status": "active",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z",
+      "is_demo": 1
+    }
+  ],
+  "attendance_records": [
+    {
+      "id": "6e05274b-f6ca-4f8f-a870-f2a95001f0bc",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "71902d52-ce68-41a4-97ee-43a425cc17e3",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "ec7f814d-8889-4c20-863c-3c0642a22385",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "abf7d4ab-d940-49e4-b449-c1ec33663343",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "record_date": "2026-12-21",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "9d1c9ca2-b8ce-4f2a-b9b5-6a439f8f0cfc",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "bdfaa14e-7209-4f78-8a20-abad0f25ff99",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "2b41c6bf-bfba-4b5f-8b66-37d7103323a2",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "df5fc8ee-0922-4f9c-a6ce-77d5eaf1075b",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "c189f824-9df7-4534-a8e8-ec582f6d5474",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "f0a69cbb-6f43-4491-8339-13914efc5917",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "record_date": "2026-12-21",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "daed8e5c-92cf-4cdd-905e-b2274631d841",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "565f3c0d-a422-4e45-9c08-4b33f492fc18",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "533dfea9-fb2c-465a-8e71-4182d75739de",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "c033e2a2-6292-4a73-97a2-4a7a58dd4faa",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "1bb16c53-e4c9-4b93-875c-e3937c43bf61",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "48ea8156-2d59-45d3-a787-052b0f68c73e",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "record_date": "2026-12-21",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "2a266e5f-8397-4820-866b-169c59a59b1f",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "93f9ffa7-c18b-4f5c-90c5-2357922c968d",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "fadc0c6d-8bb0-4c87-9931-a9145c25ee2f",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "ab72640f-f41f-43e3-8404-0e7bc574eef0",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "2ea59028-43d1-4e8d-8a68-5321748a41be",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "4574e6ef-409d-41c0-acff-63be8f8d6cb6",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "record_date": "2026-12-21",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "3efb35ff-a77c-419e-bb55-4ded97037673",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "not_recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "4a0a8f47-c2f1-4b1d-b365-30355d9fc507",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "2c2eeee4-084a-48c2-8ab0-e96a8e493a39",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "1a7e2bf5-d1d5-4b39-a56d-efeffe95a36e",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "b9e5f1af-0742-4f57-aa35-7ae8796e521c",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "ccbf2d43-3672-4357-a517-7c51b16d2961",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "record_date": "2026-12-21",
+      "attendance_status": "absent",
+      "recitation_status": "not_recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "e536d728-5cd1-4ce9-bc32-d6ede2de6297",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "40a96b39-dcb3-449c-92eb-5a16c7501ea0",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "cd9067b1-19d1-411b-a9df-cfb57c39d0fc",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "c5b0f093-30b6-4338-88f8-01879ce53c11",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "b5698cd1-a312-4e43-93ea-b6f6efc7d271",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "1ccd4815-d9f8-4571-ba50-223968ac9132",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "record_date": "2026-12-21",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "b2ced9a1-186a-4336-8be0-09482cb9f8c8",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "504e7a4c-8ac2-4012-aaeb-9de924693bfd",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "189613c6-0c99-494d-bdd4-6c322e32c996",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "04d20b47-c637-4a57-9fe8-21afa476347c",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "d3e286f1-eb67-4194-8b9b-1b68ad4fe8af",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "f9da7244-73e0-47aa-9aa2-1fbca22a2fe8",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "record_date": "2026-12-21",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "c0bc41b3-a269-4702-ae88-d2576a533e04",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "66da6f21-f37f-48f3-b640-68a110ada4ea",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "4c6b25a6-ef8d-48cc-9e15-61aea8113011",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "a0b4a466-82a2-44dd-8550-9a9821720d73",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "9b3ce4e0-50fb-498b-905d-57fd86ad584a",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "f2ab268a-c699-43d9-a77f-0a4f3f16e46b",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "record_date": "2026-12-21",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "d689a374-3945-4426-8146-79e424933374",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "8f4a4926-fa9e-464f-949e-520aa32cee12",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "342fb7d4-30ea-4a58-a57c-2de4a4c45c43",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "f10ef558-2bd5-4920-855f-89a616b3dd32",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "cd8d55bf-a3e1-44be-b30b-7145a791cac4",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "f1008ca8-afac-46ac-a93d-197b39b8823d",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "record_date": "2026-12-21",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "5b58f525-fe48-48a7-9e6d-b819f32d70c0",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "not_recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "ed30a8f4-0955-4c16-a034-b371cadc3cb2",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "6e8c9bc4-6451-4bee-a15f-435ca0914ff3",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "record_date": "2026-12-18",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "f36969cc-b798-4eff-a037-58eca9690902",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "record_date": "2026-12-19",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "fa467fd6-17ba-486c-948c-9cb2465b6bbe",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "record_date": "2026-12-20",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "0fa4dec2-b3f0-4f29-984e-e6145a7b09ae",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "record_date": "2026-12-21",
+      "attendance_status": "absent",
+      "recitation_status": "not_recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "297f9767-2b42-4eb8-915a-1f94bbd45bb5",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "record_date": "2026-12-22",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "2f6156a5-8ea5-4967-8a8b-52dde61654e8",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "record_date": "2026-12-23",
+      "attendance_status": "present",
+      "recitation_status": "recited",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    }
+  ],
+  "evaluations": [
+    {
+      "id": "52750ae9-0dec-49c1-ac78-2ae1b0f57b2e",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "record_date": "2026-12-23",
+      "rating": "excellent",
+      "score": 5,
+      "note": "مواظب على الورد اليومي ومتقن لأحكام التجويد",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "b7b4764e-1c73-45b4-8208-7f66b1a1750f",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "record_date": "2026-12-20",
+      "rating": "excellent",
+      "score": 5,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "793261cd-88c3-44f2-9c55-b50627d9b271",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "record_date": "2026-12-23",
+      "rating": "excellent",
+      "score": 5,
+      "note": "تسميع متقن وهدوء مميز أثناء الحلقة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "95cde158-39c2-48bb-9156-a71f0a4642aa",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "record_date": "2026-12-20",
+      "rating": "excellent",
+      "score": 5,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "8a8dd842-fe22-490a-86b6-40cd511862a4",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "record_date": "2026-12-23",
+      "rating": "very_good",
+      "score": 4,
+      "note": "انضباط مستمر وحضور مبكر",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "a6fade51-7a84-4d0d-b2a4-cc9abc6ad7a6",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "record_date": "2026-12-20",
+      "rating": "very_good",
+      "score": 4,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "7322541a-6f19-46d1-b1f9-9ee8eb40b87f",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "record_date": "2026-12-23",
+      "rating": "very_good",
+      "score": 4,
+      "note": "تحسن واضح في مراجعة سورة البقرة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "f63746d9-c0f5-4209-be6c-125a0629ff2d",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "record_date": "2026-12-20",
+      "rating": "very_good",
+      "score": 4,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "0c972087-22af-4855-81f5-d401add279fe",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "record_date": "2026-12-23",
+      "rating": "good",
+      "score": 3,
+      "note": "همة طيبة ويبادر بالمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "88a4acc5-bb2f-4549-a874-2f3d81bc7858",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "record_date": "2026-12-20",
+      "rating": "good",
+      "score": 3,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "91b2ce2b-c8b9-4621-9585-073dc19c3a9c",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "record_date": "2026-12-23",
+      "rating": "excellent",
+      "score": 5,
+      "note": "نموذج مشرف في الأدب والإتقان",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "5f7d14a3-c7d6-417c-a19b-f81d73fe0272",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "record_date": "2026-12-20",
+      "rating": "excellent",
+      "score": 5,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "245a14bf-0de2-4d72-8d24-2e593c7d06f3",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "record_date": "2026-12-23",
+      "rating": "very_good",
+      "score": 4,
+      "note": "حضور منتظم وتفاعل إيجابي",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "3c6e2c87-d6c0-4d36-a8c2-9184c1113e65",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "record_date": "2026-12-20",
+      "rating": "very_good",
+      "score": 4,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "829b77cc-5f2f-4ee8-bc9a-439759cad568",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "record_date": "2026-12-23",
+      "rating": "very_good",
+      "score": 4,
+      "note": "مبادرة طيبة في تصحيح التلاوة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "ea643090-d824-415d-af4e-629a7c2a8e90",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "record_date": "2026-12-20",
+      "rating": "very_good",
+      "score": 4,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "453fb19a-db76-42f6-9d45-03247b976551",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "record_date": "2026-12-23",
+      "rating": "good",
+      "score": 3,
+      "note": "تقدم مستمر في جزء عمّ",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "d1761aad-4d4b-43dd-b026-82cf48ffe5fe",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "record_date": "2026-12-20",
+      "rating": "good",
+      "score": 3,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "ca9544a4-0f45-4579-b800-8da9b8a51e42",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "record_date": "2026-12-23",
+      "rating": "acceptable",
+      "score": 2,
+      "note": "يحتاج إلى تثبيت المراجعة اليومية في المنزل",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "c12b2b1c-89a8-44b4-8e41-00be7ab0054c",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "record_date": "2026-12-20",
+      "rating": "acceptable",
+      "score": 2,
+      "note": "أداء مستقر في التسميع والمراجعة",
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    }
+  ],
+  "point_transactions": [
+    {
+      "id": "4f9f0485-075a-4809-ad54-90d647744ef1",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "amount": 36,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "e9810c53-0b1a-4774-bede-8898c3c68d0e",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "amount": 51,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "ae43a3df-5779-4da0-a564-e38aebac44a9",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "amount": 58,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "2dc41059-b2f3-4f9b-980f-da458b18fcfa",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "amount": 30,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-64f47f88-55ea-44a1-a931-3e12aba9c4d1-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "d8237e9e-5771-4fa9-9655-6e1e61603e65",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "amount": 42,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-64f47f88-55ea-44a1-a931-3e12aba9c4d1-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "f082117a-c00e-4d81-94b7-d7070eced793",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "amount": 48,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-64f47f88-55ea-44a1-a931-3e12aba9c4d1-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "4f4b58f6-79b4-478c-b902-a9ff892c289e",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "amount": 25,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-4dededcb-c30e-46f3-8f6d-6a1c126c199f-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "6339dff0-e4a6-4961-a9c0-8bd063d1ce69",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "amount": 34,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-4dededcb-c30e-46f3-8f6d-6a1c126c199f-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "d8262fc6-b281-4369-87b7-781981db65f9",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "amount": 39,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-4dededcb-c30e-46f3-8f6d-6a1c126c199f-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "6284620c-f31b-456b-89d6-c24d9ce66166",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "amount": 20,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-8db6bac1-35d1-427a-9ea3-0c620e77b08d-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "c934d68c-ef42-4f13-9bf3-34bf4537f34e",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "amount": 29,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-8db6bac1-35d1-427a-9ea3-0c620e77b08d-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "30eb83b2-c025-4dd2-a44b-404b53501180",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "amount": 33,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-8db6bac1-35d1-427a-9ea3-0c620e77b08d-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "45766e6a-7814-4f6e-b7f1-36dfe5c033b4",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "amount": 16,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-3345b155-3d1d-460e-8b36-1ed5495e7f76-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "a6221c0f-c998-4926-8df8-14f1959ac732",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "amount": 22,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-3345b155-3d1d-460e-8b36-1ed5495e7f76-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "7835075f-ec2f-4f75-aa2e-8f212f926798",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "3345b155-3d1d-460e-8b36-1ed5495e7f76",
+      "amount": 26,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-3345b155-3d1d-460e-8b36-1ed5495e7f76-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "838f41f8-180f-4d68-8d28-b09b632434e8",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "amount": 33,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-454c6867-8e02-43e5-b6de-83473be958db-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "a29b9ec5-bf5a-474c-b10b-6e9759d242e1",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "amount": 46,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-454c6867-8e02-43e5-b6de-83473be958db-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "10ae11d2-3741-4dfc-81e7-08c6eb07908d",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "amount": 53,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-454c6867-8e02-43e5-b6de-83473be958db-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "6495ef8e-4dec-4e6b-b2fc-06be9194dc35",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "amount": 26,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-5e780007-cbd5-433c-957a-3fa601d4ce42-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "ae762baa-08b4-4f8b-8be5-5cc8fdb12d69",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "amount": 37,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-5e780007-cbd5-433c-957a-3fa601d4ce42-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "50f7e601-663b-4d32-b141-b65d9a34d932",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "amount": 42,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-5e780007-cbd5-433c-957a-3fa601d4ce42-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "9ccc25ab-4fc0-4515-8130-931efe2e5e65",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "amount": 22,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-13063687-dbc6-4156-86b1-e02ede72dedf-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "8a22cc7e-a322-41ac-918a-64db7d496c5e",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "amount": 31,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-13063687-dbc6-4156-86b1-e02ede72dedf-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "eaee03f8-2ab4-40fe-bda0-1a9dc31d5741",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "amount": 35,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-13063687-dbc6-4156-86b1-e02ede72dedf-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "7780ee7b-9cb7-4804-90c9-d1801139e5ff",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "amount": 18,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-b111ea55-bebb-4eb8-a049-003cbece5b7a-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "16b6e921-eeab-4310-8a59-eadff1433c94",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "amount": 25,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-b111ea55-bebb-4eb8-a049-003cbece5b7a-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "be207568-0eab-4648-bd6d-9ae8b00304e1",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "b111ea55-bebb-4eb8-a049-003cbece5b7a",
+      "amount": 28,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-b111ea55-bebb-4eb8-a049-003cbece5b7a-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "10969990-4348-4157-91fc-8b211cabaccb",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "amount": 11,
+      "reason": "نقاط تراكمية للالتزام والحفظ السابق",
+      "transaction_date": "2026-11-18",
+      "idempotency_key": "demo-a700d3a9-c62b-4f10-96e6-a30d62a57f86-old",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "9dcb31b6-6b8e-4c69-b062-8710534f3a45",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "amount": 16,
+      "reason": "إتمام المراجعة الشهرية بإتقان",
+      "transaction_date": "2026-12-11",
+      "idempotency_key": "demo-a700d3a9-c62b-4f10-96e6-a30d62a57f86-month",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "240a3a4d-bd48-4f7c-bcc9-670a6b3b9082",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "a700d3a9-c62b-4f10-96e6-a30d62a57f86",
+      "amount": 18,
+      "reason": "تسميع متقن وحضور مبكر هذا الأسبوع",
+      "transaction_date": "2026-12-23",
+      "idempotency_key": "demo-a700d3a9-c62b-4f10-96e6-a30d62a57f86-week",
+      "is_voided": 0,
+      "void_reason": "",
+      "corrected_from_id": null,
+      "created_at": "2026-12-23T09:32:45.691Z",
+      "updated_at": "2026-12-23T09:32:45.691Z"
+    }
+  ],
+  "badges": [
+    {
+      "id": "badge-distinguished",
+      "title": "شارة الطالب المتميز",
+      "description": "تُمنح للطالب المتفوق في الأداء العام والسلوك داخل الحلقة.",
+      "icon": "award",
+      "color": "gold",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-diligent-hafiz",
+      "title": "شارة الحافظ المجتهد",
+      "description": "تُمنح لمن أظهر همة عالية في الحفظ الجديد والمراجعة المستمرة.",
+      "icon": "book-open",
+      "color": "emerald",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-discipline",
+      "title": "شارة الانضباط",
+      "description": "تُمنح للطالب الملتزم بآداب الحلقة ومواعيدها والهدوء.",
+      "icon": "shield-check",
+      "color": "teal",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-attendance",
+      "title": "شارة الحضور المثالي",
+      "description": "تُمنح لمن التزم بالحضور دون غياب طوال الفترة المحددة.",
+      "icon": "calendar-check",
+      "color": "emerald",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-star-week",
+      "title": "شارة نجم الأسبوع",
+      "description": "تُمنح عند اختيار الطالب نجماً للأسبوع في حلقته.",
+      "icon": "star",
+      "color": "gold",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    },
+    {
+      "id": "badge-recitation",
+      "title": "شارة التسميع المتقن",
+      "description": "تُمنح لمن أتقن تسميعه وتلاوته بدرجة عالية من الضبط.",
+      "icon": "check-circle",
+      "color": "teal",
+      "is_default": 1,
+      "created_at": "2026-12-23T09:13:29.928Z"
+    }
+  ],
+  "student_badges": [
+    {
+      "id": "52edac32-77f1-4433-88dc-4db1c1fb1614",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "badge_id": "badge-diligent-hafiz",
+      "reason": "تقديراً للتميز والالتزام في الحلقة",
+      "awarded_date": "2026-12-21",
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "7890f556-f822-4dcd-85af-f45d0a078601",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "badge_id": "badge-recitation",
+      "reason": "تقديراً للتميز والالتزام في الحلقة",
+      "awarded_date": "2026-12-21",
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "d7eecb9c-eee4-4381-847a-2cfdddf9f9e5",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "4dededcb-c30e-46f3-8f6d-6a1c126c199f",
+      "badge_id": "badge-attendance",
+      "reason": "تقديراً للتميز والالتزام في الحلقة",
+      "awarded_date": "2026-12-21",
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "54d0f7f8-c535-4332-9d4e-1e5c0ca74b62",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "8db6bac1-35d1-427a-9ea3-0c620e77b08d",
+      "badge_id": "badge-discipline",
+      "reason": "تقديراً للتميز والالتزام في الحلقة",
+      "awarded_date": "2026-12-21",
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "f892b2eb-6315-4325-a954-e07251d9ca6b",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "badge_id": "badge-star-week",
+      "reason": "اختير نجماً للأسبوع في حلقته",
+      "awarded_date": "2026-12-23",
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "fab75f63-035a-4130-9271-0e1a60c854a4",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "badge_id": "badge-distinguished",
+      "reason": "تقديراً للتميز والالتزام في الحلقة",
+      "awarded_date": "2026-12-21",
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "0ed8f0e2-b359-4ddb-959c-bfee1111d5ce",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "5e780007-cbd5-433c-957a-3fa601d4ce42",
+      "badge_id": "badge-attendance",
+      "reason": "تقديراً للتميز والالتزام في الحلقة",
+      "awarded_date": "2026-12-21",
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "2f2f8978-859d-4761-bd7f-fd0d3c591d5d",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "badge_id": "badge-discipline",
+      "reason": "تقديراً للتميز والالتزام في الحلقة",
+      "awarded_date": "2026-12-21",
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "eeda8b2f-88c8-4f22-80c7-2d93aa6592f5",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "badge_id": "badge-star-week",
+      "reason": "اختير نجماً للأسبوع في حلقته",
+      "awarded_date": "2026-12-23",
+      "created_at": "2026-12-23T09:32:45.691Z"
+    }
+  ],
+  "star_of_week": [
+    {
+      "id": "d65ae307-3c3f-4a1b-ab1c-853b024e35f7",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "64f47f88-55ea-44a1-a931-3e12aba9c4d1",
+      "week_label": "الأسبوع الماضي (2026-12-12)",
+      "week_start_date": "2026-12-12",
+      "week_end_date": "2026-12-18",
+      "photo_url": "",
+      "enhanced_photo_url": "",
+      "encouragement": "أبدع يوسف في إتقان المراجعة الأسبوعية ومساعدة زملائه بأدب وهدوء.",
+      "is_current": 0,
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "54aab179-72fc-491a-93b1-becd62debcab",
+      "circle_id": "a72ce5da-1357-4088-8765-394879361d29",
+      "student_id": "9eec9332-ed4f-4ef6-9a6c-c0adda7f85c2",
+      "week_label": "هذا الأسبوع (2026-12-19)",
+      "week_start_date": "2026-12-19",
+      "week_end_date": "2026-12-25",
+      "photo_url": "",
+      "enhanced_photo_url": "",
+      "encouragement": "ما شاء الله تبارك الله! تميّز عبدالرحمن هذا الأسبوع بحضور مبكر وتسميع متقن وأخلاق كريمة داخل الحلقة.",
+      "is_current": 1,
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "9361a1e5-9ce8-4422-8bdb-9daa463bb491",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "13063687-dbc6-4156-86b1-e02ede72dedf",
+      "week_label": "الأسبوع الماضي (2026-12-12)",
+      "week_start_date": "2026-12-12",
+      "week_end_date": "2026-12-18",
+      "photo_url": "",
+      "enhanced_photo_url": "",
+      "encouragement": "تميّز معاذ بانضباطه وحرصه الدائم على تحسين مخارج الحروف.",
+      "is_current": 0,
+      "created_at": "2026-12-23T09:32:45.691Z"
+    },
+    {
+      "id": "8c686c1e-e103-494a-94d4-965be3df809a",
+      "circle_id": "6a5f5247-7bcc-44f7-925b-6980eee516eb",
+      "student_id": "454c6867-8e02-43e5-b6de-83473be958db",
+      "week_label": "هذا الأسبوع (2026-12-19)",
+      "week_start_date": "2026-12-19",
+      "week_end_date": "2026-12-25",
+      "photo_url": "",
+      "enhanced_photo_url": "",
+      "encouragement": "بارك الله في سالم؛ أتمّ حفظه الأسبوعي بإتقان تام وكان قدوة طيبة لإخوانه في الحلقة.",
+      "is_current": 1,
+      "created_at": "2026-12-23T09:32:45.691Z"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "حلقات القرآن — مسجد الرضوان",
+  "description": "منصة متكاملة لإدارة حلقات تحفيظ القرآن الكريم في مسجد الرضوان مع مزامنة فورية وواجهة مخصصة للأهالي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
