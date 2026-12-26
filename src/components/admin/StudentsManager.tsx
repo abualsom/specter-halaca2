@@ -208,12 +208,17 @@ export function StudentsManager({ circles, initialCircleId = 'all' }: StudentsMa
   };
 
   const handleStatusChange = async (s: AdminStudent, status: StudentStatus) => {
-    await apiRequest(
-      `/api/admin/students/${s.id}`,
-      { method: 'PUT', body: JSON.stringify({ status }) },
-      true
-    );
-    await loadStudents();
+    setError('');
+    try {
+      await apiRequest(
+        `/api/admin/students/${s.id}`,
+        { method: 'PUT', body: JSON.stringify({ status }) },
+        true
+      );
+      await loadStudents();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'تعذر تحديث حالة الطالب.');
+    }
   };
 
   const handleTransfer = async () => {

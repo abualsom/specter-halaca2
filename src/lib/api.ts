@@ -36,6 +36,8 @@ export async function apiRequest<T>(
   options: RequestInit = {},
   requireAuth = false
 ): Promise<T> {
+  const method = (options.method || 'GET').toUpperCase();
+  const isIdempotentRead = method === 'GET' || method === 'HEAD';
   const headers: Record<string, string> = {
     ...(options.body ? { 'Content-Type': 'application/json' } : {}),
     ...((options.headers as Record<string, string>) || {}),
@@ -45,15 +47,40 @@ export async function apiRequest<T>(
     headers.Authorization = `Bearer ${inMemoryToken}`;
   }
 
-  let res: Response;
-  try {
-    res = await fetch(path, { ...options, headers, credentials: 'include' });
-  } catch (err) {
-    if (isNetworkError(err)) {
+  const maxAttempts = isIdempotentRead ? 3 : 1;
+  let res: Response | null = null;
+  let lastErr: unknown = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      res = await fetch(path, { ...options, headers, credentials: 'include' });
+      break;
+    } catch (err) {
+      lastErr = err;
+      if (attempt < maxAttempts - 1 && (typeof navigator === 'undefined' || navigator.onLine)) {
+        await sleep(attempt === 0 ? 400 : 1000);
+        continue;
+      }
+    }
+  }
+
+  if (!res) {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
       throw new ApiError(
-        'انقطع الاتصال بالإنترنت. لم يتم تأكيد الحفظ على الخادم بعد.',
+        isIdempotentRead
+          ? 'انقطع الاتصال بالإنترنت. يرجى التحقق من الشبكة والمحاولة مرة أخرى.'
+          : 'انقطع الاتصال بالإنترنت. لم يتم تأكيد الحفظ على الخادم بعد.',
         0,
         'NETWORK_OFFLINE'
+      );
+    }
+    if (isNetworkError(lastErr)) {
+      throw new ApiError(
+        isIdempotentRead
+          ? 'تعذر الاتصال بالخادم مؤقتاً، يرجى المحاولة مرة أخرى.'
+          : 'تعذر الاتصال بالخادم أثناء الحفظ، يرجى المحاولة مرة أخرى.',
+        0,
+        'NETWORK_ERROR'
       );
     }
     throw new ApiError('تعذر الاتصال بالخادم، يرجى المحاولة مرة أخرى.', 0, 'NETWORK_ERROR');

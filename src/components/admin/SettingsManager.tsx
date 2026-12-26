@@ -81,6 +81,10 @@ export function SettingsManager({ onSettingsSaved }: SettingsManagerProps) {
       setBackups(bRes.backups);
       setLogs(lRes.logs);
       if (hRes) setHealth(hRes);
+    } catch (err) {
+      if (!silent) {
+        setError(err instanceof ApiError ? err.message : 'تعذر تحميل الإعدادات.');
+      }
     } finally {
       if (!silent) setLoading(false);
     }
@@ -170,8 +174,13 @@ export function SettingsManager({ onSettingsSaved }: SettingsManagerProps) {
   };
 
   const handleCreateBackup = async () => {
-    await apiRequest('/api/admin/backups', { method: 'POST' }, true);
-    await loadAll();
+    setError('');
+    try {
+      await apiRequest('/api/admin/backups', { method: 'POST' }, true);
+      await loadAll();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'تعذر إنشاء النسخة الاحتياطية.');
+    }
   };
 
   const handleRestoreFile = async (file: File) => {

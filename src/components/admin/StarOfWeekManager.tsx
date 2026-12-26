@@ -175,9 +175,14 @@ export function StarOfWeekManager({ circles, mosqueName }: StarOfWeekManagerProp
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
-    await apiRequest(`/api/admin/stars/${deleteTarget.id}`, { method: 'DELETE' }, true);
-    setDeleteTarget(null);
-    await loadCircleData();
+    setError('');
+    try {
+      await apiRequest(`/api/admin/stars/${deleteTarget.id}`, { method: 'DELETE' }, true);
+      setDeleteTarget(null);
+      await loadCircleData();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'تعذر حذف نجم الأسبوع.');
+    }
   };
 
   const selectedStudent = students.find((s) => s.id === studentId);

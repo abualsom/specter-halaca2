@@ -95,26 +95,34 @@ export function CirclesManager({
   const handleRotateToken = async () => {
     if (!rotateTarget) return;
     setSaving(true);
+    setError('');
     try {
       await apiRequest(`/api/admin/circles/${rotateTarget.id}/share-token/rotate`, { method: 'POST' }, true);
       setRotateTarget(null);
       await loadCircles();
       onCirclesChanged();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'تعذر تجديد الرابط.');
     } finally {
       setSaving(false);
     }
   };
 
   const handleToggleShare = async (c: AdminCircle) => {
-    await apiRequest(
-      `/api/admin/circles/${c.id}/share-token/toggle`,
-      {
-        method: 'PUT',
-        body: JSON.stringify({ enabled: c.share_enabled ? 0 : 1 }),
-      },
-      true
-    );
-    await loadCircles();
+    setError('');
+    try {
+      await apiRequest(
+        `/api/admin/circles/${c.id}/share-token/toggle`,
+        {
+          method: 'PUT',
+          body: JSON.stringify({ enabled: c.share_enabled ? 0 : 1 }),
+        },
+        true
+      );
+      await loadCircles();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'تعذر تحديث حالة الرابط.');
+    }
   };
 
   const openPasswordModal = (c: AdminCircle) => {
@@ -233,13 +241,18 @@ export function CirclesManager({
   };
 
   const handleToggleArchive = async (c: AdminCircle) => {
-    await apiRequest(
-      `/api/admin/circles/${c.id}`,
-      { method: 'PUT', body: JSON.stringify({ is_archived: c.is_archived ? 0 : 1 }) },
-      true
-    );
-    await loadCircles();
-    onCirclesChanged();
+    setError('');
+    try {
+      await apiRequest(
+        `/api/admin/circles/${c.id}`,
+        { method: 'PUT', body: JSON.stringify({ is_archived: c.is_archived ? 0 : 1 }) },
+        true
+      );
+      await loadCircles();
+      onCirclesChanged();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'تعذر تحديث حالة الحلقة.');
+    }
   };
 
   const openDeleteConfirm = async (c: AdminCircle) => {

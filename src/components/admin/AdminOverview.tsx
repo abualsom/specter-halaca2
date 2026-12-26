@@ -74,12 +74,26 @@ export function AdminOverview({
   const [confirmClearDemo, setConfirmClearDemo] = useState(false);
   const [busyDemo, setBusyDemo] = useState(false);
   const [logsOpen, setLogsOpen] = useState(false);
+  const [loadError, setLoadError] = useState('');
 
   const load = useCallback((silent = false) => {
-    if (!silent) setLoading(true);
+    if (!silent) {
+      setLoading(true);
+      setLoadError('');
+    }
     apiRequest<AdminOverviewData>('/api/admin/overview', {}, true)
-      .then(setData)
-      .finally(() => setLoading(false));
+      .then((res) => {
+        setData(res);
+        setLoadError('');
+      })
+      .catch((err) => {
+        if (!silent) {
+          setLoadError(err instanceof Error ? err.message : 'تعذر تحميل البيانات.');
+        }
+      })
+      .finally(() => {
+        if (!silent) setLoading(false);
+      });
   }, []);
 
   useEffect(() => {
@@ -118,8 +132,23 @@ export function AdminOverview({
     }
   };
 
-  if (loading || !data) {
+  if (loading) {
     return <div className="p-8 text-sm text-[var(--ink-muted)]">جارٍ تحميل الملخص...</div>;
+  }
+
+  if (!data) {
+    return (
+      <div className="luxury-card rounded-2xl p-6 text-center space-y-3">
+        <div className="text-sm text-[var(--danger)]">{loadError || 'تعذر تحميل الملخص.'}</div>
+        <button
+          type="button"
+          onClick={() => load(false)}
+          className="px-4 py-2 text-xs font-medium rounded-xl bg-[var(--brand)] text-[var(--brand-ink)] cursor-pointer"
+        >
+          إعادة المحاولة
+        </button>
+      </div>
+    );
   }
 
   const { summary, circles_status, recent_logs, demo_counts } = data;
