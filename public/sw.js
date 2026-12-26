@@ -1,9 +1,8 @@
-const CACHE_VERSION = 'halaqat-v2.0.0';
+const CACHE_VERSION = 'halaqat-v3.0.0';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;
 
 const SHELL_ASSETS = [
-  '/',
   '/manifest.webmanifest',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
@@ -56,25 +55,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin uploaded images: stale-while-revalidate for fast loading across devices
+  // Same-origin uploaded images: network-first with cache fallback so updates always appear
   if (url.origin === self.location.origin && url.pathname.startsWith('/uploads/')) {
     event.respondWith(
       caches.open(IMAGE_CACHE).then((cache) =>
-        cache.match(req).then((cached) => {
-          const networkPromise = fetch(req)
-            .then((res) => {
-              if (res.ok) cache.put(req, res.clone());
-              return res;
-            })
-            .catch(() => cached);
-          return cached || networkPromise;
-        })
+        fetch(req)
+          .then((res) => {
+            if (res.ok) cache.put(req, res.clone());
+            return res;
+          })
+          .catch(() => cache.match(req))
       )
     );
     return;
   }
 
-  // Navigation requests: network-first, fallback to cached shell when offline
+  // Navigation requests: network-first, fallback to cached shell only when offline
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
@@ -90,11 +86,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Google Fonts & static assets: cache-first with network fallback
+  // App JS/CSS: network-first so updates always reach phones, tablets, and laptops immediately
+  if (url.origin === self.location.origin && url.pathname.match(/\.(js|mjs|css)$/)) {
+    event.respondWith(
+      caches.open(STATIC_CACHE).then((cache) =>
+        fetch(req)
+          .then((res) => {
+            if (res.ok) cache.put(req, res.clone());
+            return res;
+          })
+          .catch(() => cache.match(req))
+      )
+    );
+    return;
+  }
+
+  // Fonts & static icons: cache-first with network fallback
   if (
     url.origin === 'https://fonts.googleapis.com' ||
     url.origin === 'https://fonts.gstatic.com' ||
-    url.pathname.match(/\.(png|jpg|jpeg|webp|svg|woff2?|css|js)$/)
+    url.pathname.match(/\.(png|jpg|jpeg|webp|svg|woff2?)$/)
   ) {
     event.respondWith(
       caches.open(STATIC_CACHE).then((cache) =>

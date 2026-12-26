@@ -53,6 +53,12 @@ export function StudentsManager({ circles, initialCircleId = 'all' }: StudentsMa
 
   // Delete confirm
   const [deleteTarget, setDeleteTarget] = useState<AdminStudent | null>(null);
+  const [deleteImpact, setDeleteImpact] = useState<{
+    attendance_records: number;
+    evaluations: number;
+    point_transactions: number;
+    star_of_week: number;
+  } | null>(null);
 
   useEffect(() => {
     if (initialCircleId) setCircleFilter(initialCircleId);
@@ -231,13 +237,38 @@ export function StudentsManager({ circles, initialCircleId = 'all' }: StudentsMa
     }
   };
 
+  const openDeleteConfirm = async (s: AdminStudent) => {
+    setDeleteTarget(s);
+    setDeleteImpact(null);
+    try {
+      const res = await apiRequest<{
+        affected: {
+          attendance_records: number;
+          evaluations: number;
+          point_transactions: number;
+          star_of_week: number;
+        };
+      }>(`/api/admin/students/${s.id}/impact`, {}, true);
+      setDeleteImpact(res.affected);
+    } catch {
+      // keep modal usable with fallback description
+    }
+  };
+
   const handleDelete = async () => {
     if (!deleteTarget) return;
     setSaving(true);
     try {
-      await apiRequest(`/api/admin/students/${deleteTarget.id}`, { method: 'DELETE' }, true);
+      await apiRequest(
+        `/api/admin/students/${deleteTarget.id}`,
+        { method: 'DELETE', body: JSON.stringify({ confirm_delete: true }) },
+        true
+      );
       setDeleteTarget(null);
+      setDeleteImpact(null);
       await loadStudents();
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'تعذر حذف الطالب.');
     } finally {
       setSaving(false);
     }
@@ -390,7 +421,7 @@ export function StudentsManager({ circles, initialCircleId = 'all' }: StudentsMa
                 )}
                 <button
                   type="button"
-                  onClick={() => setDeleteTarget(s)}
+                  onClick={() => openDeleteConfirm(s)}
                   className="min-h-[42px] inline-flex items-center justify-center gap-1 text-xs font-medium rounded-xl bg-[var(--danger-bg)] border border-[var(--danger-border)] text-[var(--danger)] cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -510,7 +541,7 @@ export function StudentsManager({ circles, initialCircleId = 'all' }: StudentsMa
                       )}
                       <button
                         type="button"
-                        onClick={() => setDeleteTarget(s)}
+                        onClick={() => openDeleteConfirm(s)}
                         className="p-1.5 rounded-lg text-[var(--ink-muted)] hover:text-[var(--danger)] hover:bg-[var(--danger-bg)] cursor-pointer"
                         title="حذف"
                       >
@@ -759,12 +790,17 @@ export function StudentsManager({ circles, initialCircleId = 'all' }: StudentsMa
         title="حذف الطالب"
         description={
           deleteTarget
-            ? `حذف «${deleteTarget.full_name}» وجميع سجلاته نهائياً؟`
+            ? deleteImpact
+              ? `سيتم حذف «${deleteTarget.full_name}» نهائياً مع السجلات التالية: ${deleteImpact.attendance_records} سجل حضور، ${deleteImpact.evaluations} تقييم، ${deleteImpact.point_transactions} عملية نقاط، ${deleteImpact.star_of_week} سجل نجم أسبوع.`
+              : `حذف «${deleteTarget.full_name}» وجميع سجلاته نهائياً؟`
             : ''
         }
-        confirmLabel="حذف"
+        confirmLabel="تأكيد الحذف النهائي"
         onConfirm={handleDelete}
-        onCancel={() => setDeleteTarget(null)}
+        onCancel={() => {
+          setDeleteTarget(null);
+          setDeleteImpact(null);
+        }}
       />
     </div>
   );

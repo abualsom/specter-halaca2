@@ -547,6 +547,9 @@ export function seedDemoData(): {
   students_created: number;
   message?: string;
 } {
+  if (process.env.ALLOW_DEMO_SEED !== 'true') {
+    throw new Error('تم تعطيل إنشاء البيانات التجريبية لحماية قاعدة البيانات الحقيقية.');
+  }
   const existingDemo = getDemoCounts();
   if (existingDemo.circles > 0 || existingDemo.students > 0) {
     return {
@@ -828,13 +831,81 @@ export function clearDemoData(): {
   return { circles_deleted: before.circles, students_deleted: before.students };
 }
 
+export function getDataHealthSummary(): {
+  storage_engine: 'local_sqlite';
+  is_shared_cloud_db: false;
+  db_size_bytes: number;
+  counts: Record<string, number>;
+  demo_counts: { circles: number; students: number };
+  latest_backup_at: string | null;
+} {
+  const countTable = (table: string): number => {
+    const row = db.prepare(`SELECT COUNT(*) AS c FROM ${table}`).get() as { c: number } | undefined;
+    return Number(row?.c || 0);
+  };
+  let dbSizeBytes = 0;
+  try {
+    dbSizeBytes = fs.existsSync(DB_PATH) ? fs.statSync(DB_PATH).size : 0;
+  } catch {
+    dbSizeBytes = 0;
+  }
+  const latestBackup = db
+    .prepare('SELECT created_at FROM backups ORDER BY created_at DESC LIMIT 1')
+    .get() as { created_at: string } | undefined;
+
+  return {
+    storage_engine: 'local_sqlite',
+    is_shared_cloud_db: false,
+    db_size_bytes: dbSizeBytes,
+    counts: {
+      circles: countTable('circles'),
+      students: countTable('students'),
+      attendance_records: countTable('attendance_records'),
+      evaluations: countTable('evaluations'),
+      point_transactions: countTable('point_transactions'),
+      star_of_week: countTable('star_of_week'),
+      stored_images: countTable('stored_images'),
+      backups: countTable('backups'),
+      audit_logs: countTable('audit_logs'),
+    },
+    demo_counts: getDemoCounts(),
+    latest_backup_at: latestBackup?.created_at || null,
+  };
+}
+
 export function exportFullBackupData(): Record<string, unknown> {
   const settingsRows = db
     .prepare('SELECT key, value, updated_at FROM settings WHERE key != ?')
     .all('admin_password_hash');
 
+  const storedImagesRows = db
+    .prepare(
+      'SELECT id, filename, mime, size_bytes, is_original, parent_filename, created_at, data FROM stored_images'
+    )
+    .all() as Array<{
+    id: string;
+    filename: string;
+    mime: string;
+    size_bytes: number;
+    is_original: number;
+    parent_filename: string | null;
+    created_at: string;
+    data: Uint8Array;
+  }>;
+
+  const storedImages = storedImagesRows.map((row) => ({
+    id: row.id,
+    filename: row.filename,
+    mime: row.mime,
+    size_bytes: row.size_bytes,
+    is_original: row.is_original,
+    parent_filename: row.parent_filename,
+    created_at: row.created_at,
+    data_base64: Buffer.from(row.data).toString('base64'),
+  }));
+
   return {
-    version: 1,
+    version: 2,
     exported_at: new Date().toISOString(),
     settings: settingsRows,
     circles: db.prepare('SELECT * FROM circles').all(),
@@ -845,6 +916,7 @@ export function exportFullBackupData(): Record<string, unknown> {
     badges: db.prepare('SELECT * FROM badges').all(),
     student_badges: db.prepare('SELECT * FROM student_badges').all(),
     star_of_week: db.prepare('SELECT * FROM star_of_week').all(),
+    stored_images: storedImages,
   };
 }
 

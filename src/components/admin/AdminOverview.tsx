@@ -105,19 +105,12 @@ export function AdminOverview({
   const handleClearDemo = async () => {
     setBusyDemo(true);
     try {
-      await apiRequest('/api/admin/demo', { method: 'DELETE' }, true);
+      await apiRequest(
+        '/api/admin/demo',
+        { method: 'DELETE', body: JSON.stringify({ confirm_delete: true }) },
+        true
+      );
       setConfirmClearDemo(false);
-      onCirclesChanged();
-      load();
-    } finally {
-      setBusyDemo(false);
-    }
-  };
-
-  const handleSeedDemo = async () => {
-    setBusyDemo(true);
-    try {
-      await apiRequest('/api/admin/demo/seed', { method: 'POST' }, true);
       onCirclesChanged();
       load();
     } finally {
@@ -184,7 +177,7 @@ export function AdminOverview({
         </div>
       )}
 
-      {demo_counts.circles > 0 ? (
+      {demo_counts.circles > 0 && (
         <div className="rounded-xl bg-[var(--brand-soft)] border border-[var(--brand-border)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-[var(--brand)]">
             <Database className="w-4 h-4 shrink-0" />
@@ -202,19 +195,7 @@ export function AdminOverview({
             <span>حذف</span>
           </button>
         </div>
-      ) : summary.active_circles === 0 ? (
-        <div className="luxury-card rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-sm text-[var(--ink-secondary)]">لا توجد حلقات بعد.</span>
-          <button
-            type="button"
-            onClick={handleSeedDemo}
-            disabled={busyDemo}
-            className="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border-strong)] bg-[var(--surface-subtle)] hover:bg-[var(--surface-muted)] cursor-pointer"
-          >
-            {busyDemo ? '...' : 'بيانات تجريبية'}
-          </button>
-        </div>
-      ) : null}
+      )}
 
       {/* KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">

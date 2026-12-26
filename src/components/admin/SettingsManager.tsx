@@ -20,6 +20,7 @@ import {
 import { formatArabicDate, formatBytes } from '../../lib/format';
 import { useSyncRefresh } from '../../lib/syncQueue';
 import type { AuditLogRow, BackupRow, ThemeId } from '../../types';
+import { ConfirmModal } from '../ui/ConfirmModal';
 import { PWAInstallButton } from '../ui/PWAInstallButton';
 import { ThemeSwitcher } from '../ui/ThemeSwitcher';
 
@@ -40,6 +41,20 @@ export function SettingsManager({ onSettingsSaved }: SettingsManagerProps) {
   const [uploadingLogo, setUploadingLogo] = useState(false);
   const [logsOpen, setLogsOpen] = useState(false);
   const [error, setError] = useState('');
+  const [health, setHealth] = useState<{
+    storage_engine: string;
+    is_shared_cloud_db: boolean;
+    counts: Record<string, number>;
+    latest_backup_at: string | null;
+  } | null>(null);
+  const [pendingRestore, setPendingRestore] = useState<{
+    filename: string;
+    data: Record<string, unknown>;
+    incomingCircles: number;
+    incomingStudents: number;
+    incomingImages: number | null;
+  } | null>(null);
+  const [restoring, setRestoring] = useState(false);
 
   // Password change state
   const [currentPassword, setCurrentPassword] = useState('');
@@ -51,14 +66,21 @@ export function SettingsManager({ onSettingsSaved }: SettingsManagerProps) {
   const loadAll = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
     try {
-      const [sRes, bRes, lRes] = await Promise.all([
+      const [sRes, bRes, lRes, hRes] = await Promise.all([
         apiRequest<{ settings: Record<string, string> }>('/api/admin/settings', {}, true),
         apiRequest<{ backups: BackupRow[] }>('/api/admin/backups', {}, true),
         apiRequest<{ logs: AuditLogRow[] }>('/api/admin/audit-logs', {}, true),
+        apiRequest<{
+          storage_engine: string;
+          is_shared_cloud_db: boolean;
+          counts: Record<string, number>;
+          latest_backup_at: string | null;
+        }>('/api/admin/data-health', {}, true).catch(() => null),
       ]);
       setSettings(sRes.settings);
       setBackups(bRes.backups);
       setLogs(lRes.logs);
+      if (hRes) setHealth(hRes);
     } finally {
       if (!silent) setLoading(false);
     }
@@ -156,15 +178,42 @@ export function SettingsManager({ onSettingsSaved }: SettingsManagerProps) {
     setError('');
     try {
       const text = await file.text();
-      const parsed = JSON.parse(text);
+      const parsed = JSON.parse(text) as Record<string, unknown>;
+      if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.circles) || !Array.isArray(parsed.students)) {
+        setError('ملف النسخة الاحتياطية غير صالح.');
+        return;
+      }
+      setPendingRestore({
+        filename: file.name,
+        data: parsed,
+        incomingCircles: parsed.circles.length,
+        incomingStudents: parsed.students.length,
+        incomingImages: Array.isArray(parsed.stored_images) ? parsed.stored_images.length : null,
+      });
+    } catch {
+      setError('ملف النسخة الاحتياطية غير صالح.');
+    }
+  };
+
+  const confirmRestore = async () => {
+    if (!pendingRestore) return;
+    setRestoring(true);
+    setError('');
+    try {
       await apiRequest(
         '/api/admin/backups/restore',
-        { method: 'POST', body: JSON.stringify({ data: parsed }) },
+        {
+          method: 'POST',
+          body: JSON.stringify({ data: pendingRestore.data, confirm_replace: true }),
+        },
         true
       );
+      setPendingRestore(null);
       await loadAll();
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : 'ملف النسخة الاحتياطية غير صالح.');
+      setError(err instanceof ApiError ? err.message : 'تعذرت استعادة النسخة الاحتياطية.');
+    } finally {
+      setRestoring(false);
     }
   };
 
@@ -409,6 +458,29 @@ export function SettingsManager({ onSettingsSaved }: SettingsManagerProps) {
       {/* TAB 4: Backups & Audit Log */}
       {tab === 'backups' && (
         <div className="space-y-5">
+          {health && (
+            <div className="rounded-2xl border border-[var(--gold-border)] bg-[var(--surface)] px-5 py-4 space-y-2 text-xs">
+              <div className="font-semibold text-[var(--ink)]">
+                حالة قاعدة البيانات الحالية:{' '}
+                <span className="text-[var(--gold)]">
+                  {health.is_shared_cloud_db ? 'سحابية مشتركة' : 'محلية داخل الخادم (SQLite)'}
+                </span>
+              </div>
+              {!health.is_shared_cloud_db && (
+                <p className="text-[var(--ink-secondary)] leading-relaxed">
+                  المعاينة والموقع المنشور لا يتشاركان ملف قاعدة البيانات المحلي تلقائياً. احرص على تنزيل نسخة احتياطية كاملة قبل أي نشر أو انتقال لقاعدة بيانات سحابية مشتركة.
+                </p>
+              )}
+              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[var(--ink-muted)] tabular-nums">
+                <span>الحلقات: {health.counts.circles ?? 0}</span>
+                <span>الطلاب: {health.counts.students ?? 0}</span>
+                <span>الحضور: {health.counts.attendance_records ?? 0}</span>
+                <span>التقييمات: {health.counts.evaluations ?? 0}</span>
+                <span>النقاط: {health.counts.point_transactions ?? 0}</span>
+                <span>الصور: {health.counts.stored_images ?? 0}</span>
+              </div>
+            </div>
+          )}
           <div className="rounded-2xl luxury-card p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -440,6 +512,7 @@ export function SettingsManager({ onSettingsSaved }: SettingsManagerProps) {
                     className="hidden"
                     onChange={(e) => {
                       const f = e.target.files?.[0];
+                      e.target.value = '';
                       if (f) handleRestoreFile(f);
                     }}
                   />
@@ -519,6 +592,20 @@ export function SettingsManager({ onSettingsSaved }: SettingsManagerProps) {
           </div>
         </div>
       )}
+      <ConfirmModal
+        open={!!pendingRestore}
+        danger
+        loading={restoring}
+        title="تأكيد استعادة النسخة الاحتياطية"
+        description={
+          pendingRestore
+            ? `سيتم حفظ نسخة احتياطية تلقائية قبل الاستعادة ثم استبدال البيانات الحالية بمحتوى «${pendingRestore.filename}» (${pendingRestore.incomingCircles} حلقة، ${pendingRestore.incomingStudents} طالب${pendingRestore.incomingImages !== null ? `، ${pendingRestore.incomingImages} صورة` : '، الصور الحالية محفوظة كما هي'}).`
+            : ''
+        }
+        confirmLabel="تأكيد الاستعادة"
+        onConfirm={confirmRestore}
+        onCancel={() => setPendingRestore(null)}
+      />
     </div>
   );
 }

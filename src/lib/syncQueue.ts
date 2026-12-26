@@ -10,11 +10,29 @@ export interface QueuedMutation {
   label: string;
 }
 
+export interface FailedMutation extends QueuedMutation {
+  error: string;
+  status: number;
+  failedAt: string;
+}
+
 const QUEUE_KEY = 'halaqat_pending_sync_queue_v1';
+const FAILED_QUEUE_KEY = 'halaqat_failed_sync_queue_v1';
 
 export function getPendingQueue(): QueuedMutation[] {
   try {
     const raw = window.localStorage.getItem(QUEUE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function getFailedQueue(): FailedMutation[] {
+  try {
+    const raw = window.localStorage.getItem(FAILED_QUEUE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -36,6 +54,23 @@ function savePendingQueue(items: QueuedMutation[]): void {
   }
 }
 
+function saveFailedQueue(items: FailedMutation[]): void {
+  try {
+    if (items.length === 0) {
+      window.localStorage.removeItem(FAILED_QUEUE_KEY);
+    } else {
+      window.localStorage.setItem(FAILED_QUEUE_KEY, JSON.stringify(items));
+    }
+    window.dispatchEvent(new CustomEvent('halaqat:sync-error', { detail: { count: items.length, items } }));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function clearFailedQueue(): void {
+  saveFailedQueue([]);
+}
+
 export function enqueuePendingMutation(item: Omit<QueuedMutation, 'createdAt'>): void {
   const existing = getPendingQueue().filter((x) => x.id !== item.id);
   existing.push({ ...item, createdAt: new Date().toISOString() });
@@ -44,16 +79,17 @@ export function enqueuePendingMutation(item: Omit<QueuedMutation, 'createdAt'>):
 
 let flushing = false;
 
-export async function flushPendingQueue(): Promise<{ flushed: number; remaining: number }> {
+export async function flushPendingQueue(): Promise<{ flushed: number; remaining: number; failed: number }> {
   if (flushing || (typeof navigator !== 'undefined' && !navigator.onLine)) {
-    return { flushed: 0, remaining: getPendingQueue().length };
+    return { flushed: 0, remaining: getPendingQueue().length, failed: getFailedQueue().length };
   }
   const items = getPendingQueue();
-  if (items.length === 0) return { flushed: 0, remaining: 0 };
+  if (items.length === 0) return { flushed: 0, remaining: 0, failed: getFailedQueue().length };
 
   flushing = true;
   let flushed = 0;
   const remaining: QueuedMutation[] = [];
+  const newlyFailed: FailedMutation[] = [];
 
   try {
     for (const item of items) {
@@ -70,15 +106,28 @@ export async function flushPendingQueue(): Promise<{ flushed: number; remaining:
       } catch (err) {
         if (isNetworkError(err)) {
           remaining.push(item);
+        } else {
+          // NEVER silently drop failed writes: keep record and notify the user explicitly
+          const status = typeof (err as { status?: unknown })?.status === 'number' ? (err as { status: number }).status : 0;
+          const message = err instanceof Error ? err.message : 'تعذر تأكيد الحفظ على الخادم.';
+          newlyFailed.push({
+            ...item,
+            error: message,
+            status,
+            failedAt: new Date().toISOString(),
+          });
         }
-        // Non-network server conflicts (e.g. 409/400) are dropped from silent retry to prevent corrupting newer data
       }
     }
     savePendingQueue(remaining);
+    if (newlyFailed.length > 0) {
+      const existingFailed = getFailedQueue().filter((f) => !newlyFailed.some((n) => n.id === f.id));
+      saveFailedQueue([...existingFailed, ...newlyFailed]);
+    }
     if (flushed > 0) {
       window.dispatchEvent(new CustomEvent('halaqat:sync', { detail: { scope: 'all', flushed } }));
     }
-    return { flushed, remaining: remaining.length };
+    return { flushed, remaining: remaining.length, failed: getFailedQueue().length };
   } finally {
     flushing = false;
   }

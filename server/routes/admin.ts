@@ -33,6 +33,7 @@ import {
   generateId,
   generateShareToken,
   getAllSettingsMap,
+  getDataHealthSummary,
   getDemoCounts,
   getMonthStartISO,
   getSetting,
@@ -283,10 +284,12 @@ adminRouter.use((req, res, next) => {
     p.startsWith('/demo') ||
     p.startsWith('/backups') ||
     p.startsWith('/audit-logs') ||
+    p === '/data-health' ||
     p === '/settings/password' ||
     p === '/settings' ||
     (p === '/circles' && m === 'POST') ||
     (/^\/circles\/[^/]+$/.test(p) && m === 'DELETE') ||
+    /^\/circles\/[^/]+\/impact$/.test(p) ||
     /^\/circles\/[^/]+\/password$/.test(p) ||
     /^\/circles\/[^/]+\/share-token/.test(p) ||
     /^\/students\/[^/]+\/transfer$/.test(p);
@@ -1091,14 +1094,36 @@ adminRouter.get('/overview', (_req, res) => {
   });
 });
 
-/* ---------------- DEMO DATA CONTROLS ---------------- */
+/* ---------------- DATA HEALTH & SAFETY ---------------- */
+
+adminRouter.get('/data-health', requireSuperAdmin, (_req, res) => {
+  res.json(getDataHealthSummary());
+});
+
+/* ---------------- DEMO DATA CONTROLS (DISABLED IN PRODUCTION) ---------------- */
 
 adminRouter.post('/demo/seed', requireSuperAdmin, (_req, res) => {
+  if (process.env.ALLOW_DEMO_SEED !== 'true') {
+    res.status(403).json({
+      error: 'تم تعطيل إنشاء البيانات التجريبية نهائياً لحماية قاعدة البيانات الحقيقية.',
+      code: 'DEMO_SEED_DISABLED',
+    });
+    return;
+  }
   const result = seedDemoData();
   res.json({ ok: true, ...result, demo_counts: getDemoCounts() });
 });
 
-adminRouter.delete('/demo', requireSuperAdmin, (_req, res) => {
+adminRouter.delete('/demo', requireSuperAdmin, (req, res) => {
+  const counts = getDemoCounts();
+  if (req.body?.confirm_delete !== true) {
+    res.status(400).json({
+      error: 'مطلوب تأكيد صريح قبل حذف البيانات التجريبية.',
+      code: 'CONFIRM_REQUIRED',
+      affected: counts,
+    });
+    return;
+  }
   const result = clearDemoData();
   res.json({ ok: true, ...result, demo_counts: getDemoCounts() });
 });
@@ -1366,6 +1391,28 @@ adminRouter.put('/circles/:id', (req, res) => {
   res.json({ circle: sanitizeCircleRow(circle), sync_version: getSyncVersion() + 1 });
 });
 
+adminRouter.get('/circles/:id/impact', requireSuperAdmin, (req, res) => {
+  const id = String(req.params.id);
+  const existing = db.prepare('SELECT id, name, is_demo FROM circles WHERE id = ?').get(id) as
+    | { id: string; name: string; is_demo: number }
+    | undefined;
+  if (!existing) {
+    res.status(404).json({ error: 'الحلقة غير موجودة.' });
+    return;
+  }
+  const count = (sql: string) => Number((db.prepare(sql).get(id) as { c: number } | undefined)?.c || 0);
+  res.json({
+    circle: existing,
+    affected: {
+      students: count('SELECT COUNT(*) AS c FROM students WHERE circle_id = ?'),
+      attendance_records: count('SELECT COUNT(*) AS c FROM attendance_records WHERE circle_id = ?'),
+      evaluations: count('SELECT COUNT(*) AS c FROM evaluations WHERE circle_id = ?'),
+      point_transactions: count('SELECT COUNT(*) AS c FROM point_transactions WHERE circle_id = ?'),
+      star_of_week: count('SELECT COUNT(*) AS c FROM star_of_week WHERE circle_id = ?'),
+    },
+  });
+});
+
 adminRouter.delete('/circles/:id', (req, res) => {
   const id = String(req.params.id);
   const existing = db.prepare('SELECT id, name FROM circles WHERE id = ?').get(id) as
@@ -1376,9 +1423,46 @@ adminRouter.delete('/circles/:id', (req, res) => {
     return;
   }
 
-  db.prepare('DELETE FROM circles WHERE id = ?').run(id);
-  logAudit('delete', 'circle', id, `حذف الحلقة نهائياً: ${existing.name}`);
-  res.json({ ok: true });
+  const count = (sql: string) => Number((db.prepare(sql).get(id) as { c: number } | undefined)?.c || 0);
+  const affected = {
+    students: count('SELECT COUNT(*) AS c FROM students WHERE circle_id = ?'),
+    attendance_records: count('SELECT COUNT(*) AS c FROM attendance_records WHERE circle_id = ?'),
+    evaluations: count('SELECT COUNT(*) AS c FROM evaluations WHERE circle_id = ?'),
+    point_transactions: count('SELECT COUNT(*) AS c FROM point_transactions WHERE circle_id = ?'),
+    star_of_week: count('SELECT COUNT(*) AS c FROM star_of_week WHERE circle_id = ?'),
+  };
+
+  if (req.body?.confirm_delete !== true) {
+    res.status(400).json({
+      error: 'مطلوب تأكيد صريح قبل حذف الحلقة وجميع سجلاتها.',
+      code: 'CONFIRM_REQUIRED',
+      affected,
+    });
+    return;
+  }
+
+  // Snapshot before permanent circle deletion
+  try {
+    createBackupSnapshot('auto');
+  } catch (err) {
+    console.error('[pre-delete backup warning]', (err as Error).message);
+  }
+
+  db.exec('BEGIN TRANSACTION');
+  try {
+    db.prepare('DELETE FROM circles WHERE id = ?').run(id);
+    logAudit(
+      'delete',
+      'circle',
+      id,
+      `حذف الحلقة نهائياً: ${existing.name} (طلاب: ${affected.students}، حضور: ${affected.attendance_records}، تقييمات: ${affected.evaluations}، نقاط: ${affected.point_transactions})`
+    );
+    db.exec('COMMIT');
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
+  res.json({ ok: true, affected });
 });
 
 /* ---------------- STUDENTS ---------------- */
@@ -1622,6 +1706,27 @@ adminRouter.post('/students/:id/transfer', (req, res) => {
   res.json({ ok: true });
 });
 
+adminRouter.get('/students/:id/impact', (req, res) => {
+  const id = String(req.params.id);
+  const student = db.prepare('SELECT id, full_name, circle_id FROM students WHERE id = ?').get(id) as
+    | { id: string; full_name: string; circle_id: string }
+    | undefined;
+  if (!student) {
+    res.status(404).json({ error: 'الطالب غير موجود.' });
+    return;
+  }
+  const count = (sql: string) => Number((db.prepare(sql).get(id) as { c: number } | undefined)?.c || 0);
+  res.json({
+    student,
+    affected: {
+      attendance_records: count('SELECT COUNT(*) AS c FROM attendance_records WHERE student_id = ?'),
+      evaluations: count('SELECT COUNT(*) AS c FROM evaluations WHERE student_id = ?'),
+      point_transactions: count('SELECT COUNT(*) AS c FROM point_transactions WHERE student_id = ?'),
+      star_of_week: count('SELECT COUNT(*) AS c FROM star_of_week WHERE student_id = ?'),
+    },
+  });
+});
+
 adminRouter.delete('/students/:id', (req, res) => {
   const id = String(req.params.id);
   const student = db.prepare('SELECT id, full_name, circle_id FROM students WHERE id = ?').get(id) as
@@ -1631,10 +1736,39 @@ adminRouter.delete('/students/:id', (req, res) => {
     res.status(404).json({ error: 'الطالب غير موجود.' });
     return;
   }
-  db.prepare('DELETE FROM students WHERE id = ?').run(id);
+  const count = (sql: string) => Number((db.prepare(sql).get(id) as { c: number } | undefined)?.c || 0);
+  const affected = {
+    attendance_records: count('SELECT COUNT(*) AS c FROM attendance_records WHERE student_id = ?'),
+    evaluations: count('SELECT COUNT(*) AS c FROM evaluations WHERE student_id = ?'),
+    point_transactions: count('SELECT COUNT(*) AS c FROM point_transactions WHERE student_id = ?'),
+    star_of_week: count('SELECT COUNT(*) AS c FROM star_of_week WHERE student_id = ?'),
+  };
+
+  if (req.body?.confirm_delete !== true) {
+    res.status(400).json({
+      error: 'مطلوب تأكيد صريح قبل حذف الطالب وسجلاته.',
+      code: 'CONFIRM_REQUIRED',
+      affected,
+    });
+    return;
+  }
+
+  db.exec('BEGIN TRANSACTION');
+  try {
+    db.prepare('DELETE FROM students WHERE id = ?').run(id);
+    logAudit(
+      'delete',
+      'student',
+      id,
+      `حذف الطالب نهائياً: ${student.full_name} (حضور: ${affected.attendance_records}، تقييمات: ${affected.evaluations}، نقاط: ${affected.point_transactions})`
+    );
+    db.exec('COMMIT');
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
   res.locals.syncCircleId = student.circle_id;
-  logAudit('delete', 'student', id, `حذف الطالب نهائياً: ${student.full_name}`);
-  res.json({ ok: true });
+  res.json({ ok: true, affected });
 });
 
 /* ---------------- ATTENDANCE & RECITATION ---------------- */
@@ -2529,8 +2663,41 @@ adminRouter.post('/backups/restore', (req, res) => {
     return;
   }
 
+  const currentSummary = getDataHealthSummary();
+  const incomingCounts = {
+    circles: data.circles.length,
+    students: data.students.length,
+    attendance_records: Array.isArray(data.attendance_records) ? data.attendance_records.length : 0,
+    evaluations: Array.isArray(data.evaluations) ? data.evaluations.length : 0,
+    point_transactions: Array.isArray(data.point_transactions) ? data.point_transactions.length : 0,
+    star_of_week: Array.isArray(data.star_of_week) ? data.star_of_week.length : 0,
+    stored_images: Array.isArray(data.stored_images) ? data.stored_images.length : null,
+  };
+
+  if (req.body?.confirm_replace !== true) {
+    res.status(400).json({
+      error: 'مطلوب تأكيد صريح قبل استعادة النسخة الاحتياطية واستبدال البيانات الحالية.',
+      code: 'CONFIRM_REQUIRED',
+      current_counts: currentSummary.counts,
+      incoming_counts: incomingCounts,
+    });
+    return;
+  }
+
+  if (
+    currentSummary.counts.circles > 0 &&
+    incomingCounts.circles === 0 &&
+    req.body?.allow_empty_replace !== true
+  ) {
+    res.status(400).json({
+      error: 'تم منع استعادة ملف فارغ لحماية البيانات الحالية.',
+      code: 'EMPTY_BACKUP_BLOCKED',
+    });
+    return;
+  }
+
   // Always snapshot before restoring
-  createBackupSnapshot('auto');
+  const preRestoreBackup = createBackupSnapshot('auto');
 
   db.exec('BEGIN TRANSACTION');
   try {
@@ -2719,7 +2886,35 @@ adminRouter.post('/backups/restore', (req, res) => {
       }
     }
 
-    logAudit('restore', 'system', 'backup', 'استعادة البيانات من نسخة احتياطية');
+    if (Array.isArray(data.stored_images)) {
+      for (const img of data.stored_images) {
+        if (!img?.filename || !isValidUploadFilename(String(img.filename)) || typeof img.data_base64 !== 'string') {
+          continue;
+        }
+        try {
+          const buf = Buffer.from(img.data_base64, 'base64');
+          if (buf.length < 12 || buf.length > MAX_IMAGE_UPLOAD_BYTES) continue;
+          const detected = detectImageExtension(buf);
+          if (!detected) continue;
+          saveUploadedImageVerified({
+            filename: String(img.filename),
+            mime: detected.mime,
+            data: buf,
+            isOriginal: img.is_original !== 0 && img.is_original !== false,
+            parentFilename: img.parent_filename ? String(img.parent_filename) : null,
+          });
+        } catch (imgErr) {
+          console.error('[restore image warning]', (imgErr as Error).message);
+        }
+      }
+    }
+
+    logAudit(
+      'restore',
+      'system',
+      preRestoreBackup.id,
+      `استعادة البيانات من نسخة احتياطية (حلقات: ${incomingCounts.circles}، طلاب: ${incomingCounts.students}، صور: ${incomingCounts.stored_images ?? 'محفوظة كما هي'})`
+    );
     db.exec('COMMIT');
   } catch (err) {
     db.exec('ROLLBACK');
@@ -2727,7 +2922,7 @@ adminRouter.post('/backups/restore', (req, res) => {
     return;
   }
 
-  res.json({ ok: true });
+  res.json({ ok: true, restored_counts: incomingCounts, pre_restore_backup: preRestoreBackup.filename });
 });
 
 adminRouter.get('/audit-logs', (_req, res) => {

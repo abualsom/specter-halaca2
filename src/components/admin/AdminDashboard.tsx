@@ -19,7 +19,13 @@ import {
   X,
 } from 'lucide-react';
 import { ApiError, apiRequest } from '../../lib/api';
-import { flushPendingQueue, getPendingQueue } from '../../lib/syncQueue';
+import {
+  clearFailedQueue,
+  flushPendingQueue,
+  getFailedQueue,
+  getPendingQueue,
+  type FailedMutation,
+} from '../../lib/syncQueue';
 import { useLiveSync } from '../../lib/useLiveSync';
 import { useRtlSwipe } from '../../lib/useRtlSwipe';
 import type { AdminCircle, SessionRole, ThemeId } from '../../types';
@@ -203,6 +209,7 @@ export function AdminDashboard({
   const [circles, setCircles] = useState<AdminCircle[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pendingCount, setPendingCount] = useState(() => getPendingQueue().length);
+  const [failedWrites, setFailedWrites] = useState<FailedMutation[]>(() => getFailedQueue());
 
   const loadCircles = useCallback(async () => {
     try {
@@ -225,13 +232,18 @@ export function AdminDashboard({
       const detail = (ev as CustomEvent<{ count?: number }>).detail;
       setPendingCount(typeof detail?.count === 'number' ? detail.count : getPendingQueue().length);
     };
+    const onSyncError = () => {
+      setFailedWrites(getFailedQueue());
+    };
     const onOnline = () => {
       flushPendingQueue().catch(() => undefined);
     };
     window.addEventListener('halaqat:queue-change', onQueueChange);
+    window.addEventListener('halaqat:sync-error', onSyncError);
     window.addEventListener('online', onOnline);
     return () => {
       window.removeEventListener('halaqat:queue-change', onQueueChange);
+      window.removeEventListener('halaqat:sync-error', onSyncError);
       window.removeEventListener('online', onOnline);
     };
   }, []);
@@ -798,6 +810,20 @@ export function AdminDashboard({
         </header>
 
         <main ref={superSwipeRef} className="flex-1 p-3.5 sm:p-6 max-w-6xl w-full mx-auto pb-24 lg:pb-10">
+          {failedWrites.length > 0 && (
+            <div className="mb-4 rounded-xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--danger)]">
+              <span>
+                تعذر تأكيد حفظ {failedWrites.length} تعديل من جهاز آخر أو بسبب انتهاء الجلسة ({failedWrites[0].label}: {failedWrites[0].error}). يرجى مراجعة البيانات وإعادة الحفظ.
+              </span>
+              <button
+                type="button"
+                onClick={() => clearFailedQueue()}
+                className="px-2.5 py-1 rounded-lg border border-[var(--danger-border)] bg-[var(--surface)] font-medium cursor-pointer"
+              >
+                إخفاء التنبيه
+              </button>
+            </div>
+          )}
           {section === 'overview' && (
             <AdminOverview
               onNavigate={handleNavigate}
